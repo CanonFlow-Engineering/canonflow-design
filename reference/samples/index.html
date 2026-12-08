@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CanonFlow device samples</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="samples.css">
+  <script type="module" src="gallery-a2ui.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell site-bar">
+      <span class="site-name">CanonFlow</span>
+      <fieldset class="theme-picker">
+        <legend>Appearance</legend>
+        <div class="theme-options">
+          <label class="choice"><input id="theme-system" type="radio" name="theme" checked><span>System</span></label>
+          <label class="choice"><input id="theme-light" type="radio" name="theme"><span>Light</span></label>
+          <label class="choice"><input id="theme-dark" type="radio" name="theme"><span>Dark</span></label>
+        </div>
+      </fieldset>
+    </div>
+  </header>
+
+  <main id="main" class="shell" tabindex="-1">
+    <div class="intro">
+      <h1>CanonFlow across devices</h1>
+      <p>Explore one supplier evidence case across eight layouts.</p>
+    </div>
+
+    <div class="preview-settings">
+    <fieldset class="device-picker">
+      <legend>Form factor</legend>
+      <div class="device-options">
+        <label class="choice"><input id="view-windows" type="radio" name="device" checked><span>Windows</span></label>
+        <label class="choice"><input id="view-mac" type="radio" name="device"><span>macOS</span></label>
+        <label class="choice"><input id="view-tablet" type="radio" name="device"><span>iPad</span></label>
+        <label class="choice"><input id="view-foldable" type="radio" name="device"><span>Foldable</span></label>
+        <label class="choice"><input id="view-android" type="radio" name="device"><span>Android</span></label>
+        <label class="choice"><input id="view-iphone" type="radio" name="device"><span>iPhone</span></label>
+        <label class="choice"><input id="view-watch" type="radio" name="device"><span>Watch</span></label>
+        <label class="choice"><input id="view-tv" type="radio" name="device"><span>TV</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="renderer-picker" id="renderer-picker" hidden>
+      <legend>Case view</legend>
+      <div class="device-options">
+        <label class="choice"><input id="renderer-a2ui" type="radio" name="renderer"><span>A2UI</span></label>
+        <label class="choice"><input id="renderer-reference" type="radio" name="renderer" checked><span>Reference</span></label>
+      </div>
+    </fieldset>
+    </div>
+
+    <section class="stage" aria-labelledby="stage-heading">
+      <div class="stage-heading">
+        <h2 id="stage-heading">Case preview</h2>
+        <p>Synthetic data</p>
+      </div>
+
+      <div class="device-frame">
+        <div class="app-bar">
+          <span class="app-name">Supplier review</span>
+          <span class="app-context">Vendor onboarding</span>
+        </div>
+
+        <section class="a2ui-preview" id="a2ui-preview" aria-labelledby="a2ui-case-title" hidden>
+          <div class="a2ui-heading">
+            <div>
+              <p class="case-id"><code>SUP-0264</code><span>Insurance review</span></p>
+              <h3 id="a2ui-case-title">Northline Components</h3>
+            </div>
+            <div class="a2ui-revision">
+              <label for="a2ui-revision">Evidence revision</label>
+              <select id="a2ui-revision">
+                <option value="current">Current · rev 02</option>
+                <option value="earlier">Earlier · rev 01</option>
+              </select>
+            </div>
+          </div>
+          <div id="a2ui-surface-host" class="a2ui-surface-host"></div>
+          <p class="a2ui-feedback" id="a2ui-feedback" role="status"></p>
+        </section>
+
+        <div class="case-layout">
+          <aside class="review-queue" aria-labelledby="queue-heading">
+            <h3 id="queue-heading">Review queue</h3>
+            <ul>
+              <li class="current-case" aria-current="true">
+                <span>Northline Components</span>
+                <small>Evidence needed</small>
+              </li>
+              <li>
+                <span>Quarry Glassworks</span>
+                <small>Awaiting review</small>
+              </li>
+              <li>
+                <span>Meridian Fixtures</span>
+                <small>Review recorded</small>
+              </li>
+            </ul>
+          </aside>
+
+          <section class="case" aria-labelledby="case-heading">
+            <p class="case-id"><code>SUP-0264</code><span>Insurance review</span></p>
+            <h3 id="case-heading">Northline Components</h3>
+            <p class="outcome-label">Evidence needed</p>
+            <p class="case-summary">The certificate lists coverage through <time datetime="2027-01-31">31 January 2027</time>. The issuer’s renewal notice is pending.</p>
+            <p class="watch-summary">Renewal notice pending.</p>
+            <dl class="case-facts">
+              <div>
+                <dt>Reviewed source</dt>
+                <dd><code>CERT-021 · rev 02</code></dd>
+              </div>
+              <div>
+                <dt>Next step</dt>
+                <dd>Request the issuer’s renewal notice.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="evidence" aria-labelledby="evidence-heading">
+            <h3 id="evidence-heading">Evidence</h3>
+            <details class="source-details">
+              <summary>View source excerpt</summary>
+              <div class="disclosure-content">
+                <p class="source-title">Insurance certificate</p>
+                <p><code>CERT-021 · rev 02 · p. 1</code></p>
+                <blockquote>Coverage period ends on 31 January 2027.</blockquote>
+              </div>
+            </details>
+            <details class="history-details">
+              <summary>Correction history</summary>
+              <dl class="disclosure-content revisions">
+                <div>
+                  <dt>Rev 01 · earlier</dt>
+                  <dd>15 January 2027</dd>
+                </div>
+                <div>
+                  <dt>Rev 02 · current</dt>
+                  <dd>31 January 2027</dd>
+                </div>
+              </dl>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="integration" aria-labelledby="integration-heading">
+      <h2 id="integration-heading">A2UI and DESIGN.md</h2>
+      <details>
+        <summary>A2UI v1.0 messages</summary>
+        <pre><code id="a2ui-messages">The message stream appears when the A2UI sample loads.</code></pre>
+      </details>
+      <details>
+        <summary>DESIGN.md source</summary>
+        <p>The gallery and A2UI surface use these color and typography tokens.</p>
+        <pre><code id="design-md-source"><!-- design-md-source --></code></pre>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

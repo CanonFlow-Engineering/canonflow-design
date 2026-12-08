@@ -1,0 +1,23 @@
+{
+  "name": "canonflow-design",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run compile && node .build/scripts/build-reference.js",
+    "check": "designmd lint DESIGN.md",
+    "compile": "tsc",
+    "postinstall": "patch-package --error-on-fail",
+    "test": "npm run build && node --test .build/tests/theme.test.js .build/tests/reference.test.js .build/tests/a2ui-brief.test.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@a2ui/lit": "0.17.0",
+    "@a2ui/web_core": "0.17.0",
+    "@google/design.md": "0.4.0",
+    "@types/node": "20.19.43",
+    "esbuild": "0.28.2",
+    "patch-package": "8.0.1",
+    "typescript": "5.7.3"
+  }
+}

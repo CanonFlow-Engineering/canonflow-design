@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "ts-assay-policy/0.1",
+  "profile": "new",
+  "domainGlobs": ["src/theme.ts", "src/case-brief.ts"],
+  "boundaryGlobs": ["src/browser-theme.ts", "src/a2ui-brief.ts", "src/gallery-a2ui.ts", "src/html-text.ts", "scripts/build-reference.ts", "tests/*.test.ts"],
+  "excludedGlobs": [],
+  "requiredCommands": ["npm run typecheck", "npm test"],
+  "escapeHatches": {
+    "assertions": "forbid",
+    "nonNullAssertions": "forbid",
+    "directives": "forbid"
+  },
+  "discriminantFields": ["kind", "type"],
+  "transportTypeNames": []
+}
