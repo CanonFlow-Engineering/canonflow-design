@@ -13,14 +13,25 @@
   <header class="site-header">
     <div class="shell site-bar">
       <span class="site-name">CanonFlow</span>
-      <fieldset class="theme-picker">
-        <legend>Appearance</legend>
-        <div class="theme-options">
-          <label class="choice"><input id="theme-system" type="radio" name="theme" checked><span>System</span></label>
-          <label class="choice"><input id="theme-light" type="radio" name="theme"><span>Light</span></label>
-          <label class="choice"><input id="theme-dark" type="radio" name="theme"><span>Dark</span></label>
+      <div class="appearance-controls">
+        <div class="palette-control">
+          <label for="brand-palette">Brand palette</label>
+          <select id="brand-palette">
+            <option value="canonflow-blue" selected>CanonFlow Blue</option>
+            <option id="palette-teal" value="teal">Teal</option>
+            <option id="palette-plum" value="plum">Plum</option>
+            <option id="palette-graphite" value="graphite">Graphite</option>
+          </select>
         </div>
-      </fieldset>
+        <fieldset class="theme-picker">
+          <legend>Appearance</legend>
+          <div class="theme-options">
+            <label class="choice"><input id="theme-system" type="radio" name="theme" checked><span>System</span></label>
+            <label class="choice"><input id="theme-light" type="radio" name="theme"><span>Light</span></label>
+            <label class="choice"><input id="theme-dark" type="radio" name="theme"><span>Dark</span></label>
+          </div>
+        </fieldset>
+      </div>
     </div>
   </header>
 

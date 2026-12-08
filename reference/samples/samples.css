@@ -22,16 +22,49 @@
   --secondary: light-dark(var(--color-light-text-secondary), var(--color-dark-text-secondary));
   --border: light-dark(var(--color-light-border), var(--color-dark-border));
   --outline: light-dark(var(--color-light-outline), var(--color-dark-outline));
-  --focus: light-dark(var(--color-light-focus), var(--color-dark-focus));
-  --action: light-dark(var(--color-light-action), var(--color-dark-action));
+  --palette-light-primary: var(--color-presets-canonflow-blue-light-primary);
+  --palette-dark-primary: var(--color-presets-canonflow-blue-dark-primary);
+  --palette-light-secondary: var(--color-presets-canonflow-blue-light-secondary);
+  --palette-dark-secondary: var(--color-presets-canonflow-blue-dark-secondary);
+  --palette-light-secondary-surface: var(--color-presets-canonflow-blue-light-secondary-surface);
+  --palette-dark-secondary-surface: var(--color-presets-canonflow-blue-dark-secondary-surface);
+  --action: light-dark(var(--palette-light-primary), var(--palette-dark-primary));
+  --focus: var(--action);
   --action-text: light-dark(var(--color-light-action-text), var(--color-dark-action-text));
-  --information: light-dark(var(--color-light-information), var(--color-dark-information));
-  --information-surface: light-dark(var(--color-light-information-surface), var(--color-dark-information-surface));
+  --information: light-dark(var(--palette-light-secondary), var(--palette-dark-secondary));
+  --information-surface: light-dark(var(--palette-light-secondary-surface), var(--palette-dark-secondary-surface));
   --warning: light-dark(var(--color-light-warning), var(--color-dark-warning));
   --warning-surface: light-dark(var(--color-light-warning-surface), var(--color-dark-warning-surface));
   --neutral-surface: light-dark(var(--color-light-neutral-surface), var(--color-dark-neutral-surface));
   --frame-width: 69rem;
   --frame-radius: var(--rounded-panel);
+}
+
+:root:has(#palette-teal:checked) {
+  --palette-light-primary: var(--color-presets-teal-light-primary);
+  --palette-dark-primary: var(--color-presets-teal-dark-primary);
+  --palette-light-secondary: var(--color-presets-teal-light-secondary);
+  --palette-dark-secondary: var(--color-presets-teal-dark-secondary);
+  --palette-light-secondary-surface: var(--color-presets-teal-light-secondary-surface);
+  --palette-dark-secondary-surface: var(--color-presets-teal-dark-secondary-surface);
+}
+
+:root:has(#palette-plum:checked) {
+  --palette-light-primary: var(--color-presets-plum-light-primary);
+  --palette-dark-primary: var(--color-presets-plum-dark-primary);
+  --palette-light-secondary: var(--color-presets-plum-light-secondary);
+  --palette-dark-secondary: var(--color-presets-plum-dark-secondary);
+  --palette-light-secondary-surface: var(--color-presets-plum-light-secondary-surface);
+  --palette-dark-secondary-surface: var(--color-presets-plum-dark-secondary-surface);
+}
+
+:root:has(#palette-graphite:checked) {
+  --palette-light-primary: var(--color-presets-graphite-light-primary);
+  --palette-dark-primary: var(--color-presets-graphite-dark-primary);
+  --palette-light-secondary: var(--color-presets-graphite-light-secondary);
+  --palette-dark-secondary: var(--color-presets-graphite-dark-secondary);
+  --palette-light-secondary-surface: var(--color-presets-graphite-light-secondary-surface);
+  --palette-dark-secondary-surface: var(--color-presets-graphite-dark-secondary-surface);
 }
 
 :root:has(#theme-light:checked) { color-scheme: light; }
@@ -108,7 +141,10 @@ code {
 
 .site-name { font-size: var(--type-heading-size); font-weight: var(--type-heading-weight); }
 
-.theme-picker legend, .preview-settings legend, .a2ui-revision label, dt, .app-name, .outcome-label, .source-title {
+.appearance-controls { display: flex; flex-wrap: wrap; gap: var(--spacing-lg); }
+.palette-control { display: grid; gap: var(--spacing-sm); }
+
+.theme-picker legend, .preview-settings legend, .palette-control label, .a2ui-revision label, dt, .app-name, .outcome-label, .source-title {
   font-size: var(--type-label-size);
   font-weight: var(--type-label-weight);
   line-height: var(--type-label-line-height);
@@ -263,7 +299,7 @@ main { padding-block: var(--spacing-two-xl) var(--spacing-three-xl); }
   --a2ui-font-size-s: var(--type-label-size);
   --a2ui-line-height-body: var(--type-body-line-height);
   --a2ui-text-color: var(--text);
-  --a2ui-text-caption-color: var(--secondary);
+  --a2ui-text-caption-color: var(--information);
   --a2ui-card-padding: var(--spacing-lg);
   --a2ui-card-margin: 0;
   --a2ui-card-box-shadow: none;
@@ -279,7 +315,7 @@ main { padding-block: var(--spacing-two-xl) var(--spacing-three-xl); }
 .a2ui-heading h3 { margin-block-start: var(--spacing-xs); font-size: var(--type-title-size); font-weight: var(--type-title-weight); line-height: var(--type-title-line-height); }
 .a2ui-revision { display: grid; gap: var(--spacing-xs); }
 
-.a2ui-revision select {
+.palette-control select, .a2ui-revision select {
   min-block-size: 2.75rem;
   padding-inline: var(--spacing-sm);
   border: 1px solid var(--outline);

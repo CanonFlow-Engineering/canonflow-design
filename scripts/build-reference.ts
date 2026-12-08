@@ -77,6 +77,9 @@ function buildSamples(staging: string, tokens: string, designSource: string): vo
   const plexLicense = readFileSync(join(samples, 'fonts', 'OFL-IBM-Plex-Mono.txt'), 'utf8');
   const embedded = `  <style>\n${tokens}\n${styles}</style>\n  <!--\n${interLicense}\n${plexLicense}\n  -->`;
   const inlineRenderer = renderer.text.replace(/<\/script/giu, '<\\/script');
-  const standalone = markup.replace(links, () => embedded).replace(script, () => `  <script type="module">\n${inlineRenderer}\n  </script>`);
+  const standalone = markup
+    .replace('</title>', ' · Offline</title>')
+    .replace(links, () => embedded)
+    .replace(script, () => `  <script type="module">\n${inlineRenderer}\n  </script>`);
   writeFileSync(join(staging, 'canonflow-form-factors.html'), standalone);
 }

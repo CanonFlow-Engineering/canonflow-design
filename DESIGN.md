@@ -48,6 +48,43 @@ colors:
     danger-surface: '#450A0A'
     neutral: '#E2E8F0'
     neutral-surface: '#334155'
+  presets:
+    canonflow-blue:
+      light:
+        primary: '{colors.light.action}'
+        secondary: '{colors.light.information}'
+        secondary-surface: '{colors.light.information-surface}'
+      dark:
+        primary: '{colors.dark.action}'
+        secondary: '{colors.dark.information}'
+        secondary-surface: '{colors.dark.information-surface}'
+    teal:
+      light:
+        primary: '#0F766E'
+        secondary: '#155E75'
+        secondary-surface: '#ECFEFF'
+      dark:
+        primary: '#5EEAD4'
+        secondary: '#A5F3FC'
+        secondary-surface: '#164E63'
+    plum:
+      light:
+        primary: '#6D28D9'
+        secondary: '#7E22CE'
+        secondary-surface: '#FAF5FF'
+      dark:
+        primary: '#C4B5FD'
+        secondary: '#E9D5FF'
+        secondary-surface: '#3B0764'
+    graphite:
+      light:
+        primary: '{colors.light.neutral}'
+        secondary: '{colors.light.text-secondary}'
+        secondary-surface: '{colors.light.neutral-surface}'
+      dark:
+        primary: '{colors.dark.text-secondary}'
+        secondary: '{colors.dark.neutral}'
+        secondary-surface: '{colors.dark.neutral-surface}'
 typography:
   body:
     fontFamily: Inter
@@ -152,6 +189,42 @@ components:
   dark-neutral:
     backgroundColor: '{colors.dark.neutral-surface}'
     textColor: '{colors.dark.neutral}'
+  teal-light-action:
+    backgroundColor: '{colors.presets.teal.light.primary}'
+    textColor: '{colors.light.action-text}'
+  teal-dark-action:
+    backgroundColor: '{colors.presets.teal.dark.primary}'
+    textColor: '{colors.dark.action-text}'
+  teal-light-secondary:
+    backgroundColor: '{colors.presets.teal.light.secondary-surface}'
+    textColor: '{colors.presets.teal.light.secondary}'
+  teal-dark-secondary:
+    backgroundColor: '{colors.presets.teal.dark.secondary-surface}'
+    textColor: '{colors.presets.teal.dark.secondary}'
+  plum-light-action:
+    backgroundColor: '{colors.presets.plum.light.primary}'
+    textColor: '{colors.light.action-text}'
+  plum-dark-action:
+    backgroundColor: '{colors.presets.plum.dark.primary}'
+    textColor: '{colors.dark.action-text}'
+  plum-light-secondary:
+    backgroundColor: '{colors.presets.plum.light.secondary-surface}'
+    textColor: '{colors.presets.plum.light.secondary}'
+  plum-dark-secondary:
+    backgroundColor: '{colors.presets.plum.dark.secondary-surface}'
+    textColor: '{colors.presets.plum.dark.secondary}'
+  graphite-light-action:
+    backgroundColor: '{colors.presets.graphite.light.primary}'
+    textColor: '{colors.light.action-text}'
+  graphite-dark-action:
+    backgroundColor: '{colors.presets.graphite.dark.primary}'
+    textColor: '{colors.dark.action-text}'
+  graphite-light-secondary:
+    backgroundColor: '{colors.presets.graphite.light.secondary-surface}'
+    textColor: '{colors.presets.graphite.light.secondary}'
+  graphite-dark-secondary:
+    backgroundColor: '{colors.presets.graphite.dark.secondary-surface}'
+    textColor: '{colors.presets.graphite.dark.secondary}'
 ---
 
 # CanonFlow design baseline
@@ -169,6 +242,16 @@ Use `canvas` for the page and `surface` for content. Use `text` and `text-second
 Start in **System** mode. Follow the platform preference in System mode. Offer **Light** and **Dark** when the application has an appearance setting. Store the selection locally and use System when it is unavailable. Preserve content, selection, and focus when the theme changes. Support platform forced colors. A product accent can identify the product on its public pages. Keep action and status roles explicit in application screens.
 
 Check text at 4.5:1 for normal text and 3:1 for large text. Check the applicable boundaries and focus indicators at 3:1 against adjacent colors. Test actual pairings in both modes. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+
+### Brand palettes
+
+Use **CanonFlow Blue** by default. **Teal**, **Plum**, and **Graphite** are alternate presets. Each preset has a light and dark primary, secondary, and secondary surface under `colors.presets`.
+
+Map the selected primary to the main action, links, and focus. Pair filled actions with the theme's `action-text`. Pair contextual highlights with the selected `secondary` and `secondary-surface`. Use the baseline status roles and visible labels for evidence outcomes such as **Reported**, **Reviewed**, and **Evidence needed**.
+
+Record each client's approved preset and baseline revision in its brand profile. Use approved display names, logos, and optional font files for co-branding or white-labeling. A client brand kit or approved website can suggest colors and a typeface. Review the resulting light and dark pairings on the actual case screens, then save the accepted values in the profile.
+
+Apply the same profile in **Capture & review** and **Ask & act**. The host maps the profile to its own controls and A2UI renderer. Load the approved profile for the active client so that case, theme, and revision changes start from the same palette.
 
 ## Typography
 

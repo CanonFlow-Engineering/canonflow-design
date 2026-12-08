@@ -17,6 +17,8 @@ Open the reference at [localhost:4173](http://localhost:4173/). Use the theme co
 
 Open the [device samples](http://localhost:4173/samples/) to compare one synthetic case on Windows, macOS, iPad, foldable, Android phone, iPhone, watch, and TV layouts. The build also writes `.build/reference/canonflow-form-factors.html` as a standalone page with embedded fonts. Open that file directly to use the same layout and appearance controls offline.
 
+Use **Brand palette** to preview CanonFlow Blue, Teal, Plum, or Graphite. The selected preset applies to both case views in Light and Dark. Record the reviewed preset and baseline revision when adopting a client brand profile. [Brand palettes](DESIGN.md#brand-palettes)
+
 Choose **A2UI** to render the case with the A2UI v1.0 Lit renderer and a small local catalog. Change **Evidence revision** to see an `updateDataModel` message update the mounted surface. Inspect the messages and the exact `DESIGN.md` source below the case. The renderer uses the gallery's exported theme roles. **Reference** opens the HTML case view. [A2UI client integration](https://a2ui.org/guides/client-integration/)
 
 The install step applies the TypeScript declaration corrections in `patches/@a2ui+web_core+0.17.0.patch` for the pinned SDK.
